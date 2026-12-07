@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HaruDebloat Win11 - Minimalist Windows 11 debloater & optimizer by HaruxDEV. Removes AI, bloatware, telemetry, configures DoH DNS.">
+    <meta name="theme-color" content="#000000">
+    <title>HaruDebloat Win11 — HaruxDEV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --bg-elevated: #0a0a0a;
+            --card: #0d0d0d;
+            --border: #1f1f1f;
+            --border-hover: #333333;
+            --fg: #ededed;
+            --fg-muted: #888888;
+            --fg-subtle: #555555;
+            --accent: #ffffff;
+            --accent-glow: rgba(255,255,255,0.08);
+            --success: #00ffc8;
+            --success-glow: rgba(0,255,200,0.15);
+            --danger: #ff4d4d;
+            --warning: #ffb800;
+            --youtube: #ff0000;
+            --twitter: #ffffff;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+        body {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Grid pattern overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.15; color: var(--fg); }
+        .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+        /* Container */
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+            box-shadow: 0 0 0 1px var(--accent-glow);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,255,255,0.15); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-secondary {
+            background: var(--card);
+            color: var(--fg);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { border-color: var(--border-hover); background: #141414; transform: translateY(-2px); }
+        .btn-ghost {
+            background: transparent;
+            color: var(--fg-muted);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { color: var(--fg); border-color: var(--border-hover); background: var(--card); }
+
+        /* Social icons */
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--fg-muted);
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .social-link:hover {
+            color: var(--fg);
+            border-color: var(--border-hover);
+            background: #141414;
+            transform: translateY(-2px);
+        }
+        .social-link.youtube:hover { border-color: var(--youtube); color: var(--youtube); background: rgba(255,0,0,0.1); }
+        .social-link.twitter:hover { border-color: var(--twitter); color: var(--twitter); background: rgba(255,255,255,0.1); }
+        .social-link.github:hover { border-color: var(--success); color: var(--success); background: var(--success-glow); }
+
+        /* Logo */
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: var(--fg);
+        }
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--success) 0%, #00c8a0 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #000;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-text .main { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+        .logo-text .sub { font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--success); }
+
+        /* Header / Hero */
+        header {
+            position: relative;
+            padding: 120px 0 80px;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(255,255,255,0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--fg-muted);
+            margin-bottom: 24px;
+            animation: fadeUp 0.6s ease-out;
+        }
+        .hero-badge .dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            animation: fadeUp 0.6s ease-out 0.1s both;
+        }
+        h1 .accent { color: var(--success); }
+        .hero-subtitle {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: var(--fg-muted);
+            max-width: 60ch;
+            margin-bottom: 36px;
+            animation: fadeUp 0.6s ease-out 0.2s both;
+            font-weight: 400;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; animation: fadeUp 0.6s ease-out 0.3s both; }
+        .hero-actions .btn { min-width: 160px; }
+
+        /* One-liner box */
+        .oneliner-section { padding: 32px 0 16px; animation: fadeUp 0.6s ease-out 0.4s both; }
+        .oneliner-box {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 24px;
+            overflow: hidden;
+        }
+        .oneliner-box::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--success), transparent);
+        }
+        .oneliner-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--fg-subtle); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .oneliner-label kbd { background: var(--bg); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: inherit; }
+        .oneliner-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--success);
+            word-break: break-all;
+            line-height: 1.5;
+        }
+        .oneliner-code .placeholder { color: var(--danger); }
+        .copy-btn {
+            position: absolute;
+            right: 16px; top: 50%; transform: translateY(-50%);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--fg-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .copy-btn:hover { background: var(--card); color: var(--fg); border-color: var(--border-hover); }
+        .copy-btn.copied { color: var(--success); border-color: var(--success); background: var(--success-glow); }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 56px; }
+        .section-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--success); margin-bottom: 12px; }
+        .section-title { font-size: clamp(28px, 4vw, 40px); letter-spacing: -1px; margin-bottom: 12px; }
+        .section-desc { color: var(--fg-muted); font-size: 16px; max-width: 50ch; margin: 0 auto; }
+
+        /* Features Grid */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .feature-card {
+            background: var(--card);
+            border: 1px
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--success), transparent);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .feature-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-icon { width: 48px; height: 48px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 22px; }
+        .feature-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+        .feature-desc { color: var(--fg-muted); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+        .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag { font-size: 11px; padding: 4px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 100px; color: var(--fg-subtle); font-family: 'JetBrains Mono', monospace; }
+
+        /* Stats bar */
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 48px 0; padding: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: clamp(28px, 4vw, 42px); font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--success); line-height: 1; }
+        .stat-label { font-size: 13px; color: var(--fg-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Code showcase */
+        .code-showcase { padding: 80px 0; background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .code-container { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; position: relative; }
+        .code-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--card); border-bottom: 1px solid var(--border); }
+        .code-dots { display: flex; gap: 6px; }
+        .code-dots span { width: 12px; height: 12px; border-radius: 50%; }
+        .code-dots span:first-child { background: #ff5f57; box-shadow: 0 0 8px #ff5f57; }
+        .code-dots span:nth-child(2) { background: #ffbd2e; box-shadow: 0 0 8px #ffbd2e; }
+        .code-dots span:last-child { background: #28ca42; box-shadow: 0 0 8px #28ca42; }
+        .code-filename { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-muted); }
+        .code-content { padding: 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; tab-size: 4; }
+        .code-content .comment { color: #6a7a8a; }
+        .code-content .keyword { color: #d4a5ff; }
+        .code-content .string { color: #7fffb8; }
+        .code-content .function { color: #7fc7ff; }
+        .code-content .variable { color: #ffc777; }
+        .code-content .number { color: #ffa5ff; }
+
+        /* Requirements */
+        .requirements { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 48px; }
+        .req-item { display: flex; align-items: flex-start; gap: 14px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+        .req-icon { width: 36px; height: 36px; background: var(--success-glow); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--success); font-size: 16px; flex-shrink: 0; }
+        .req-title { font-weight: 600; margin-bottom: 4px; }
+        .req-desc { font-size: 13px; color: var(--fg-muted); }
+
+        /* Warning box */
+        .warning-box { background: rgba(255,184,0,0.08); border: 1px solid rgba(255,184,0,0.3); border-radius: 12px; padding: 20px; margin-top: 32px; display: flex; align-items: flex-start; gap: 12px; }
+        .warning-icon { width: 24px; height: 24px; color: var(--warning); flex-shrink: 0; margin-top: 2px; }
+        .warning-text { color: #ffe08a; font-size: 14px; line-height: 1.6; }
+        .warning-text strong { color: var(--warning); }
+
+        /* Footer CTA */
+        .cta-section { text-align: center; padding: 100px 0; }
+        .cta-title { font-size: clamp(28px, 4vw, 42px); letter-spacing: -1px; margin-bottom: 16px; }
+        .cta-desc { color: var(--fg-muted); font-size: 18px; max-width: 40ch; margin: 0 auto 32px; }
+        .cta-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+        /* Footer */
+        footer { padding: 48px 0; border-top: 1px solid var(--border); }
+        .footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; }
+        .footer-brand { text-align: left; }
+        .footer-logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .footer-tagline { font-size: 13px; color: var(--fg-muted); }
+        .footer-social { display: flex; gap: 12px; justify-content: center; }
+        .footer-links { display: flex; gap: 24px; justify-content: center; }
+        .footer-links a { color: var(--fg-muted); text-decoration: none; font-size: 14px; transition: color 0.15s; }
+        .footer-links a:hover { color: var(--success); }
+        .footer-copyright { text-align: right; font-size: 12px; color: var(--fg-subtle); }
+        .footer-copyright a { color: var(--fg-muted); text-decoration: none; }
+        .footer-copyright a:hover { color: var(--success); }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) { .hero-badge, h1, .hero-subtitle, .hero-actions, .oneliner-section { animation: none; } }
+
+        /* Mobile adjustments */
+        @media (max-width: 640px) {
+            header { padding: 80px 0 60px; }
+            section { padding: 60px 0; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+            .footer-brand { text-align: center; }
+            .footer-logo { justify-content: center; }
+            .footer-copyright { text-align: center; }
+            .footer-social { justify-content: center; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .code-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .copy-btn { position: static; transform: none; margin-top: 12px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="https://github.com/HaruxDEV/HaruDebloat-Win11" target="_blank" rel="noopener" class="logo" aria-label="HaruDebloat - GitHub">
+            <span class="logo-mark">HD</span>
+            <span class="logo-text">
+                <span class="main">Haru<span style="color:var(--success)">Debloat</span></span>
+                <span class="sub">Win11</span>
+            </span>
+        </a>
+        <div class="hero-badge"><span class="dot"></span> v2.0.0 · HaruxDEV · MIT License</div>
+        <h1>Haru<span class="accent">Debloat</span> Win11</h1>
+        <p class="hero-subtitle">Minimalist Windows 11 debloater & optimizer. Removes AI (Copilot/Recall), 50+ bloatware apps, telemetry, configures DoH DNS, disables 35 services & 18 scheduled tasks. Built for AMOLED aesthetics.</p>
+        <div class="hero-actions">
+            <a href="#download" class="btn btn-primary">Descargar Script</a>
+            <a href="https://github.com/HaruxDEV/HaruDebloat-Win11" target="_blank" rel="noopener" class="btn btn-secondary">Ver en GitHub</a>
+        </div>
+    </div>
+</header>
+
+<section class="oneliner-section">
+    <div class="container">
+        <div class="oneliner-box">
+            <div class="oneliner-label">One-liner (PowerShell Admin) <kbd>irm</kbd> <kbd>|</kbd> <kbd>iex</kbd></div>
+            <div class="oneliner-code mono">irm https://raw.githubusercontent.com/HaruxDEV/HaruDebloat-Win11/main/HaruDebloat.ps1 | iex</div>
+            <button class="copy-btn" onclick="copyOneliner(this)" aria-label="Copiar comando">Copiar</button>
+        </div>
+    </div>
+</section>
+
+<main>
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Qué hace</span>
+                <h2 class="section-title">Optimización completa en un solo script</h2>
+                <p class="section-desc">Cada módulo está diseñado para ser seguro, reversible (punto de restauración automático) y sin dependencias externas.</p>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item"><div class="stat-value">50+</div><div class="stat-label">Apps eliminadas</div></div>
+                <div class="stat-item"><div class="stat-value">35</div><div class="stat-label">Servicios desactivados</div></div>
+                <div class="stat-item"><div class="stat-value">18</div><div class="stat-label">Tareas programadas</div></div>
+                <div class="stat-item"><div class="stat-value">30+</div><div class="stat-label">Claves de registro</div></div>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">IA & Copilot Removal</h3>
+                    <p class="feature-desc">Desactiva Windows Copilot, Recall, AI Provider y AI Host mediante claves de registro en HKCU y HKLM. Sin procesos en segundo plano.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Copilot</span><span class="tag">Recall</span><span class="tag">AI Host</span><span class="tag">Registry</span>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🗑️</div>
+                    <h3 class="feature-title">Bloatware UWP (50+)</h3>
+                    <p class="feature-desc">Elimina Xbox, Solitaire, News, Weather, Teams, Office Hub, DevHome, GetHelp, Maps, Clipchamp y más. Para todos los usuarios + aprovisionamiento.</p>
+                    <div class="feature-tags">
+                        <span class="tag">AppxPackage</span><span class="tag">Provisioned</span><span class="tag">AllUsers</span>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Privacidad & Telemetría</h3>
+                    <p class="feature-desc">Telemetría nivel 0 (Security), SmartScreen off, Web Search off, ContentDeliveryManager off, Error Reporting off, Widgets off, sugerencias off.</p>
+                    <div class="feature-tags">
+                        <span class="tag">AllowTelemetry=0</span><span class="tag">SmartScreen</span><span class="tag">CDM</span>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3 class="feature-title">DNS over HTTPS (Cloudflare)</h3>
+                    <p class="feature-desc">Configura DoH nativo de Windows con 1.1.1.1 / 1.0.0.1 (IPv4 + IPv6) en todos los adaptadores activos. Encripta consultas DNS.</p>
+                    <div class="feature-tags">
+                        <span class="tag">DoH</span><span class="tag">1.1.1.1</span><span class="tag">IPv6</span>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3 class="feature-title">35 Servicios Desactivados</h3>
+                    <p class="feature-desc">DiagTrack, Xbox services, Maps, PcaSvc, WerSvc, CDPSvc, Push Notifications, TimeBroker, SystemEventsBroker, PimIndex, etc. Startup=Disabled + Stop.</p>
+                    <div class="feature-tags">
+                        <span class="tag">DiagTrack</span><span class="tag">Xbox</span><span class="tag">WerSvc</span><span class="tag">CDPSvc</span>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3 class="feature-title">18 Tareas Programadas</h3>
+                    <p class="feature-desc">CEIP, DiskDiagnostic, WinSAT, Error Reporting, Windows Update auto-tasks, WDI, RAC, Power Efficiency Diagnostics desactivadas vía schtasks.</p>
+                    <div class="feature-tags">
+                        <span class="tag">CEIP</span><span class="tag">WinSAT</span><span class="tag">WDI</span>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Rendimiento SSD</h3>
+                    <p class="feature-desc">Hibernación OFF, Prefetch/Superfetch=0, Fast Startup OFF, Game Bar/DVR OFF, Remote Desktop OFF, Foreground priority boost (Win32PrioritySeparation=26).</p>
+                    <div class="feature-tags">
+                        <span class="tag">Hibernate</span><span class="tag">Prefetch=0</span><span class="tag">FastStartup</span>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🧹</div>
+                    <h3 class="feature-title">Limpieza Profunda</h3>
+                    <p class="feature-desc">Temp, Prefetch, Logs, ServiceProfiles (LocalService/NetworkService), Papelera, Store Cache (wsreset). Libera GBs de espacio.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Temp</span><span class="tag">Prefetch</span><span class="tag">wsreset</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="code-showcase">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Código</span>
+                <h2 class="section-title">Limpio, legible, sin ofuscación</h2>
+                <p class="section-desc">El script completo (~180 líneas) usa arrays estructurados, funciones auxiliares y manejo de errores silencioso para one-liners.</p>
+            </div>
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="code-dots"><span></span><span></span><span></span></div>
+                    <span class="code-filename mono">HaruDebloat.ps1</span>
+                </div>
+                <pre class="code-content mono"><span class="comment"># HaruDebloat Win11 v2.0.0 — HaruxDEV</span>
+<span class="comment"># irm https://raw.githubusercontent.com/HaruxDEV/HaruDebloat-Win11/main/HaruDebloat.ps1 | iex</span>
+
+<span class="keyword">if</span> (<span class="keyword">!</span>([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent())
+    .IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Start-Process powershell.exe <span class="string">"-NoProfile -ExecutionPolicy Bypass -Command `\"irm ... | iex`\""</span> -Verb RunAs
+    <span class="keyword">exit</span>
+}
+
+$ErrorActionPreference = <span class="string">'Stop'</span>
+$ProgressPreference = <span class="string">'SilentlyContinue'</span>
+
+<span class="comment"># 1. Restore Point</span>
+Enable-ComputerRestore -Drive <span class="string">"C:"</span> -ea <span class="number">0</span>
+Checkpoint-Computer -Description <span class="string">"HaruDebloat Restore Point"</span> -RestorePointType MODIFY_SETTINGS -ea <span class="number">0</span>
+
+<span class="comment"># 2. Remove Bloatware (50+ apps)</span>
+$apps = @(<span class="string">'Microsoft.Copilot'</span>, <span class="string">'Microsoft.Windows.Ai.Copilot.Provider'</span>, <span class="string">'Microsoft.Windows.Recall'</span>, <span class="string">'Microsoft.XboxApp'</span>, <span class="string">'Microsoft.MicrosoftSolitaireCollection'</span>, <span class="string">...</span>)
+$apps | % { Get-AppxPackage -AllUsers -Name $_ | Remove-AppxPackage -ea <span class="number">0</span>; Get-AppxProvisionedPackage -Online | ? DisplayName -eq $_ | Remove-AppxProvisionedPackage -Online -ea <span class="number">0</span> }
+
+<span class="comment"># 3. Registry: AI, Telemetry, Privacy, DNS, Performance (30+ keys)</span>
+$reg = @(
+    @{Path=<span class="string">'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'</span>; Name=<span class="string">'AllowTelemetry'</span>; Value=<span class="number">0</span>}
+    @{Path=<span class="string">'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters'</span>; Name=<span class="string">'DohTemplate'</span>; Value=<span class="string">'https://cloudflare-dns.com/dns-query'</span>}
+    @{Path=<span class="string">'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters'</span>; Name=<span class="string">'EnablePrefetcher'</span>; Value=<span class="number">0</span>}
+    <span class="comment"># ... 27 more keys</span>
+)
+$reg | % { <span class="keyword">if</span> (<span class="keyword">!</span>(Test-Path $_.Path)) { New-Item -Path $_.Path -Force | Out-Null }; Set-ItemProperty @_ -ea <span class="number">0</span> }
+
+<span class="comment"># 4. DNS on active adapters</span>
+Get-NetAdapter | ? Status -eq <span class="string">'Up'</span> | % { Set-DnsClientServerAddress -InterfaceAlias $_.Name -ServerAddresses <span class="string">'1.1.1.1'</span>,<span class="string">'1.0.0.1'</span>,<span class="string">'2606:4700:4700::1111'</span>,<span class="string">'2606:4700:4700::1001'</span> -ea <span class="number">0</span> }
+
+<span class="comment"># 5. Disable Services (35)</span>
+@(<span class="string">'DiagTrack'</span>,<span class="string">'XblAuthManager'</span>,<span class="string">'WerSvc'</span>,<span class="string">'CDPSvc'</span>,<span class="string">'PcaSvc'</span>,<span class="string">...</span>) | % { Set-Service $_ -StartupType Disabled -ea <span class="number">0</span>; Stop-Service $_ -Force -ea <span class="number">0</span> }
+
+<span class="comment"># 6. Disable Scheduled Tasks (18)</span>
+@(<span class="string">'\Microsoft\Windows\Customer Experience Improvement Program\Consolidator'</span>,<span class="string">'\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector'</span>,<span class="string">...</span>) | % { Disable-ScheduledTask -TaskPath (Split-Path $_) -TaskName (Split-Path $_ -Leaf) -ea <span class="number">0</span> }
+
+<span class="comment"># 7. Cleanup</span>
+@(<span class="string">"$env:SystemRoot\Temp\*"</span>, <span class="string">"$env:LocalAppData\Temp\*"</span>, <span class="string">"$env:SystemRoot\Prefetch\*"</span>, <span class="string">"$env:SystemRoot\Logs\*"</span>) | % { Remove-Item $_ -Recurse -Force -ea <span class="number">0</span> }
+Clear-RecycleBin -Force -ea <span class="number">0</span>
+wsreset.exe <span class="number">2</span>$null</pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="download">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Requisitos</span>
+                <h2 class="section-title">Antes de ejecutar</h2>
+                <p class="section-desc">Verifica que tu sistema cumpla los requisitos. El script crea un punto de restauración automático.</p>
+            </div>
+            <div class="requirements">
+                <div class="req-item"><div class="req-icon">✦</div><div><div class="req-title">Windows 11 22H2+</div><div class="req-desc">Build 22621 o superior recomendado</div></div></div>
+                <div class="req-item"><div class="req-icon">⚡</div><div><div class="req-title">PowerShell 5.1+ / 7+</div><div class="req-desc">Incluido en Windows 11 por defecto</div></div></div>
+                <div class="req-item"><div class="req-icon">🛡️</div><div><div class="req-title">Ejecutar como Administrador</div><div class="req-desc">El script se auto-eleva si no lo está</div></div></div>
+                <div class="req-item"><div class="req-icon">🌐</div><div><div class="req-title">Conexión a Internet</div><div class="req-desc">Para descargar el script (irm) y configurar DNS</div></div></div>
+            </div>
+
+            <div class="warning-box">
+                <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div class="warning-text"><strong>Se recomienda reiniciar</strong> después de la ejecución para que todos los cambios surtan efecto (servicios, DNS, registro, hibernación). Haz backup de datos importantes antes de proceder.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">¿Listo para un Windows 11 limpio?</h2>
+            <p class="cta-desc">Ejecuta el one-liner como Administrador. Sin instaladores, sin GUI, sin telemetría.</p>
+            <div class="cta-actions">
+                <a href="https://github.com/HaruxDEV/HaruDebloat-Win11" target="_blank" rel="noopener" class="btn btn-primary">Ver Repositorio</a>
+                <a href="#download" class="btn btn-secondary">Leer Documentación</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="https://github.com/HaruxDEV/HaruDebloat-Win11" target="_blank" rel="noopener" class="footer-logo" aria-label="HaruDebloat GitHub">
+                    <span class="logo-mark">HD</span>
+                    <span class="logo-text">
+                        <span class="main">Haru<span style="color:var(--success)">Debloat</span></span>
+                        <span class="sub">Win11</span>
+                    </span>
+                </a>
+                <div class="footer-tagline">Minimalist Windows optimization by HaruxDEV</div>
+            </div>
+            <div class="footer-social" aria-label="Redes sociales">
+                <a href="https://github.com/HaruxDEV/HaruDebloat-Win11" target="_blank" rel="noopener" class="social-link github" aria-label="GitHub Repository">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@HaruPlay" target="_blank" rel="noopener" class="social-link youtube" aria-label="YouTube - HaruPlay">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://x.com/HaruxDEV" target="_blank" rel="noopener" class="social-link twitter" aria-label="Twitter/X - HaruxDEV">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-3.296 3.17-8.502-9.24-7.227 8.26h-3.308l7.227-8.26-8.502-9.24 3.296-3.17 8.502 9.24 7.227-8.26z"/></svg>
+                </a>
+            </div>
+            <div class="footer-copyright">
+                2025 <a href="https://github.com/HaruxDEV" target="_blank" rel="noopener">HaruxDEV</a> · AMOLED Edition
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+function copyOneliner(btn) {
+    const code = btn.parentElement.querySelector('.oneliner-code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = '¡Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+            btn.textContent = 'Copiar';
+            btn.classList.remove('copied');
+        }, 2000);
+    }).catch(() => {
+        btn.textContent = 'Error';
+        setTimeout(() => btn.textContent = 'Copiar', 1500);
+    });
+}
+
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('[style*="animation:"]').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+</body>
+</html>

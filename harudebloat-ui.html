@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaruDebloat Win11 - HaruxDEV</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg-color: #000000;
+            --card-bg: #0a0a0a;
+            --card-border: #1f1f1f;
+            --card-border-hover: #333333;
+            --text-primary: #ededed;
+            --text-secondary: #888888;
+            --accent: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.15);
+            --danger: #ff4d4d;
+            --success: #00ffc8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 24px;
+        }
+
+        .logo-badge {
+            display: inline-block;
+            background: #111;
+            border: 1px solid #333;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            border-color: var(--card-border-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        /* Toggle switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #222;
+            transition: .2s;
+            border-radius: 24px;
+            border: 1px solid #333;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #888;
+            transition: .2s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #fff;
+            border-color: #fff;
+        }
+
+        input:checked + .slider:before {
+            background-color: #000;
+            transform: translateX(20px);
+        }
+
+        .actions-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #333;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #252525;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid #333;
+            margin-left: 10px;
+        }
+
+        .btn-ghost:hover {
+            background: #111;
+            color: #fff;
+        }
+
+        .code-box {
+            background: #050505;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            color: #a8a8a8;
+            overflow-x: auto;
+            max-height: 200px;
+            text-align: left;
+            margin-top: 16px;
+            white-space: pre;
+        }
+
+        .changelog {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 32px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .changelog h4 {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .changelog ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .changelog li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .changelog li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+
+        .deploy-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .deploy-section h4 {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .oneliner-box {
+            background: #050505;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            color: var(--success);
+            overflow-x: auto;
+            text-align: left;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: #252525;
+            color: #fff;
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #050505;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .file-icon {
+            width: 32px;
+            height: 32px;
+            background: #1a1a1a;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .file-name {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: #fff;
+        }
+
+        .file-desc {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--card-border);
+            padding-top: 24px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        footer span {
+            color: #fff;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo-badge">HaruxDEV • AMOLED Edition</div>
+            <h1>HaruDebloat Win11</h1>
+            <p class="subtitle">Herramienta minimalista de optimización y eliminación de IA, telemetría, bloatware y configuración de privacidad avanzada en Windows 11.</p>
+        </header>
+
+        <div class="section-title">Módulos de Limpieza y Optimización</div>
+
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>Desactivar IA (Copilot & Recall)</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-ai">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Elimina Windows Copilot, Recall, proveedor de IA en segundo plano, análisis de datos automáticos y AI Host.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>Bloatware UWP & Apps Basura</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-bloat">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Desinstala 50+ aplicaciones preinstaladas inútiles (Xbox, Solitaire, GetHelp, Noticias, Clima, Office Hub, Teams, DevHome, etc.).</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>Telemetría y Privacidad</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-telemetry">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Bloquea diagnósticos invasivos, historial de actividad, experiencias personalizadas, SmartScreen, búsqueda web en Inicio y sugerencias.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>DNS Privados (DoH)</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-dns">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Configura DNS sobre HTTPS con Cloudflare (1.1.1.1) para encriptar consultas DNS y bloquear tracking del proveedor.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>Servicios Innecesarios</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-services">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Desactiva 35+ servicios de telemetría (DiagTrack, Xbox, Maps, PimIndex, Error Reporting, Push Notifications, etc.).</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>Optimizaciones Rendimiento</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-perf">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Desactiva hibernación, Prefetch/Superfetch (SSD), Fast Startup, Game Bar/DVR, escritorio remoto, prioridad primer plano.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>Tareas Programadas</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-tasks">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Desactiva 18 tareas de telemetría programadas (CEIP, DiskDiagnostic, WinSAT, Error Reporting, Windows Update automáticas).</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <h3>Limpieza Caché y Temp</h3>
+                        <label class="switch">
+                            <input type="checkbox" checked id="mod-cache">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p>Limpia archivos temporales del sistema, Prefetch, Logs, Papelera, Caché de Microsoft Store y perfiles de servicio.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="changelog">
+            <h4>Resumen de Cambios Aplicados por el Script</h4>
+            <ul>
+                <li><strong>Punto de restauración</strong> automático antes de cualquier modificación</li>
+                <li><strong>IA & Copilot:</strong> Windows Copilot, Recall, AI Provider, AI Host desactivados por registro (HKCU + HKLM)</li>
+                <li><strong>Bloatware UWP:</strong> 50+ paquetes eliminados para todos los usuarios y aprovisionamiento</li>
+                <li><strong>Privacidad:</strong> Telemetría nivel 0, SmartScreen, búsqueda web, widgets, sugerencias, anuncios, ContentDeliveryManager</li>
+                <li><strong>DNS DoH:</strong> Cloudflare 1.1.1.1 / 1.0.0.1 (IPv4 + IPv6) aplicado a todos los adaptadores activos</li>
+                <li><strong>Servicios:</strong> 35 servicios puestos en Disabled + detenidos (DiagTrack, Xbox, Maps, Error Reporting, Push, CDP, etc.)</li>
+                <li><strong>Rendimiento:</strong> Hibernación OFF, Prefetch/Superfetch 0 (SSD), Fast Startup OFF, Game Bar/DVR OFF, Remote Desktop OFF</li>
+                <li><strong>Tareas programadas:</strong> 18 tareas de telemetría/diagnóstico desactivadas</li>
+                <li><strong>Limpieza:</strong> Temp, Prefetch, Logs, ServiceProfiles, Papelera, Store Cache (wsreset)</li>
+                <li><strong>Registro extra:</strong> Prioridad primer plano (Win32PrioritySeparation=26), Error Reporting OFF, No auto-reboot on update</li>
+            </ul>
+        </div>
+
+        <!-- Deploy Section -->
+        <div class="deploy-section">
+            <h4>Despliegue en GitHub (One-Liner)</h4>
+            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 13px;">
+                Sube el script a tu repositorio y permite ejecución directa con <code>irm | iex</code>.
+            </p>
+            <div class="oneliner-box">
+                <button class="copy-btn" onclick="copyOneliner()">Copiar</button>
+irm https://raw.githubusercontent.com/<span style="color:#ff6b6b">TU_USUARIO</span>/HaruDebloat/main/HaruDebloat.ps1 | iex
+            </div>
+            <p style="color: var(--text-secondary); font-size: 12px; margin-top: 12px;">
+                Reemplaza <span style="color:#ff6b6b">TU_USUARIO</span> con tu usuario de GitHub. Ejecuta el script <code>deploy-to-github.ps1</code> para automatizar el push.
+            </p>
+        </div>
+
+        <div class="actions-panel">
+            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 13px;">
+                Archivos generados listos para descargar y usar.
+            </p>
+            <a href="HaruDebloat.github.ps1" download="HaruDebloat.ps1" class="btn">
+                Descargar Script Principal (.ps1)
+            </a>
+            <a href="deploy-to-github.ps1" download="deploy-to-github.ps1" class="btn btn-secondary">
+                Descargar Deploy Helper (.ps1)
+            </a>
+            <button class="btn btn-ghost" onclick="toggleCode()">Ver Código Principal</button>
+
+            <div id="code-preview" style="display: none; margin-top: 16px; text-align: left;">
+                <div class="code-box" id="code-content"># HaruDebloat.ps1 - Generado por HaruxDEV
+# Script completo de debloat y optimización Windows 11 (350+ líneas)
+# Incluye: IA, Bloatware, Telemetría, DNS DoH, Servicios, Rendimiento, Tareas, Limpieza
+
+if (!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -Command `\"irm https://raw.githubusercontent.com/HaruxDEV/HaruDebloat/main/HaruDebloat.ps1 | iex`\"" -Verb RunAs
+    exit
+}
+
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+
+# ... (Script completo disponible en la descarga)
+# Ver archivo HaruDebloat.github.ps1 para el código completo optimizado para GitHub</div>
+            </div>
+        </div>
+
+        <div class="file-list">
+            <div class="file-item">
+                <div class="file-info">
+                    <div class="file-icon">📜</div>
+                    <div>
+                        <div class="file-name">HaruDebloat.github.ps1</div>
+                        <div class="file-desc">Script principal optimizado para one-liner (irm | iex) con auto-elevación</div>
+                    </div>
+                </div>
+                <a href="HaruDebloat.github.ps1" download class="btn" style="padding: 6px 14px; font-size: 12px;">Descargar</a>
+            </div>
+            <div class="file-item">
+                <div class="file-info">
+                    <div class="file-icon">🚀</div>
+                    <div>
+                        <div class="file-name">deploy-to-github.ps1</div>
+                        <div class="file-desc">Helper para subir a tu repo GitHub (git init, commit, push, README)</div>
+                    </div>
+                </div>
+                <a href="deploy-to-github.ps1" download class="btn" style="padding: 6px 14px; font-size: 12px;">Descargar</a>
+            </div>
+        </div>
+
+        <footer>
+            Desarrollado con precisión por <span>HaruxDEV</span> • Estética AMOLED Negro Puro (#000000)
+        </footer>
+    </div>
+
+    <script>
+        function toggleCode() {
+            const codeBox = document.getElementById('code-preview');
+            codeBox.style.display = codeBox.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function copyOneliner() {
+            const text = "irm https://raw.githubusercontent.com/TU_USUARIO/HaruDebloat/main/HaruDebloat.ps1 | iex";
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const original = btn.textContent;
+                btn.textContent = '¡Copiado!';
+                btn.style.color = '#00ffc8';
+                setTimeout(() => {
+                    btn.textContent = original;
+                    btn.style.color = '';
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
