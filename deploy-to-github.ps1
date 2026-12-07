@@ -47,8 +47,14 @@ Removes AI (Copilot/Recall), 50+ bloatware apps, telemetry, configures DoH DNS (
 
 ## ⚡ One-Liner (Run as Administrator)
 
+### CLI Version (Headless)
 \`\`\`powershell
 irm https://raw.githubusercontent.com/HaruxDEV/HaruDebloat-Win11/main/HaruDebloat.ps1 | iex
+\`\`\`
+
+### GUI Version (Visual Interface)
+\`\`\`powershell
+irm https://raw.githubusercontent.com/HaruxDEV/HaruDebloat-Win11/main/HaruDebloat-GUI.ps1 | iex
 \`\`\`
 
 ## 🎯 What it does
@@ -89,9 +95,16 @@ MIT - HaruxDEV
 $readme | Out-File -FilePath "README.md" -Encoding UTF8
 Write-Host "[+] README.md creado" -ForegroundColor Green
 
-# Copy main script
+# Copy main CLI script
 Copy-Item -Path $scriptPath -Destination ".\HaruDebloat.ps1" -Force
-Write-Host "[+] HaruDebloat.ps1 copiado a la raíz del repo" -ForegroundColor Green
+Write-Host "[+] HaruDebloat.ps1 (CLI) copiado a la raíz del repo" -ForegroundColor Green
+
+# Copy GUI script if exists
+$guiPath = Resolve-Path ".\HaruDebloat-GUI.ps1" -ErrorAction SilentlyContinue
+if ($guiPath) {
+    Copy-Item -Path $guiPath -Destination ".\HaruDebloat-GUI.ps1" -Force
+    Write-Host "[+] HaruDebloat-GUI.ps1 (GUI) copiado a la raíz del repo" -ForegroundColor Green
+}
 
 # Git add/commit
 Write-Host "[*] Agregando archivos a git..." -ForegroundColor Green
