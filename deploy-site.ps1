@@ -10,7 +10,7 @@
 
 param(
     [string]$GitHubUsername = "HaruxDEV",
-    [string]$RepoName = "HaruDebloat-Win11",
+    [string]$RepoName = "HaruDebloatWeb",
     [string]$SitePath = ".\index.html"
 )
 

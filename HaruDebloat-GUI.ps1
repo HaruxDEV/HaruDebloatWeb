@@ -161,8 +161,8 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
                     <TextBlock Text="HD" FontWeight="Black" FontSize="18" Foreground="#000000" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="HaruDebloat" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF" LetterSpacing="-0.5"/>
-                    <TextBlock Text="Win11  •  v2.0.0" FontSize="10" FontWeight="Medium" Foreground="#00FFC8" LetterSpacing="1" Margin="0,-2,0,0"/>
+                    <TextBlock Text="HaruDebloat" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF" ="-0.5"/>
+                    <TextBlock Text="Win11  •  v2.0.0" FontSize="10" FontWeight="Medium" Foreground="#00FFC8" ="1" Margin="0,-2,0,0"/>
                 </StackPanel>
             </StackPanel>
             <TextBlock Text="Minimalist Windows 11 Debloater &amp; Optimizer" FontSize="13" Foreground="#888888" HorizontalAlignment="Center" Margin="0,8,0,0"/>

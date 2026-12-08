@@ -87,7 +87,7 @@ MIT - HaruxDEV
 ## 🔗 Links
 
 - **Repository:** https://github.com/HaruxDEV/HaruDebloat-Win11
-- **Website:** https://haruxdev.github.io/HaruDebloat-Win11/
+- **Website:** https://haruxdev.github.io/HaruDebloatWeb/
 - **YouTube:** https://www.youtube.com/@HaruPlay
 - **Twitter/X:** https://x.com/HaruxDEV
 "@
@@ -143,7 +143,7 @@ try {
     Write-Host "  One-liner para usuarios:" -ForegroundColor Cyan
     Write-Host "  irm https://raw.githubusercontent.com/HaruxDEV/HaruDebloat-Win11/main/HaruDebloat.ps1 | iex" -ForegroundColor White
     Write-Host ""
-    Write-Host "  Sitio web: https://haruxdev.github.io/HaruDebloat-Win11/" -ForegroundColor White
+    Write-Host "  Sitio web: https://haruxdev.github.io/HaruDebloatWeb/" -ForegroundColor White
     Write-Host ""
 } catch {
     Write-Host "[!] Error al hacer push. ¿Autenticación configurada?" -ForegroundColor Red
